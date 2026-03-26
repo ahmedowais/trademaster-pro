@@ -1,0 +1,1135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TradeMaster Pro — Trade Smarter</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #080c10;
+    --surface: #0e1419;
+    --card: #121820;
+    --border: #1e2d3d;
+    --accent: #00d4aa;
+    --accent2: #f59e0b;
+    --red: #ef4444;
+    --green: #22c55e;
+    --text: #e2e8f0;
+    --muted: #64748b;
+    --heading: 'Bebas Neue', sans-serif;
+    --body: 'DM Sans', sans-serif;
+    --mono: 'JetBrains Mono', monospace;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--body);
+    overflow-x: hidden;
+  }
+
+  /* SCROLLBAR */
+  ::-webkit-scrollbar { width: 4px; }
+  ::-webkit-scrollbar-track { background: var(--bg); }
+  ::-webkit-scrollbar-thumb { background: var(--accent); border-radius: 2px; }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 16px 40px;
+    background: rgba(8,12,16,0.85);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--border);
+  }
+  .logo { font-family: var(--heading); font-size: 28px; letter-spacing: 2px; color: var(--accent); }
+  .logo span { color: var(--accent2); }
+  .nav-links { display: flex; gap: 32px; align-items: center; }
+  .nav-links a { color: var(--muted); text-decoration: none; font-size: 14px; font-weight: 500; transition: color .2s; }
+  .nav-links a:hover { color: var(--accent); }
+  .nav-cta {
+    background: var(--accent); color: var(--bg);
+    padding: 10px 24px; border-radius: 6px;
+    font-weight: 600; font-size: 14px; text-decoration: none;
+    transition: opacity .2s;
+  }
+  .nav-cta:hover { opacity: .85; color: var(--bg); }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: flex; align-items: center;
+    padding: 120px 40px 60px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-grid {
+    position: absolute; inset: 0;
+    background-image: linear-gradient(rgba(0,212,170,.04) 1px, transparent 1px),
+                      linear-gradient(90deg, rgba(0,212,170,.04) 1px, transparent 1px);
+    background-size: 60px 60px;
+    mask-image: radial-gradient(ellipse 80% 80% at 50% 50%, black, transparent);
+  }
+  .hero-glow {
+    position: absolute; top: 20%; left: 50%; transform: translateX(-50%);
+    width: 600px; height: 600px;
+    background: radial-gradient(circle, rgba(0,212,170,.08) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero-content { max-width: 700px; position: relative; z-index: 1; }
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: rgba(0,212,170,.1); border: 1px solid rgba(0,212,170,.3);
+    color: var(--accent); padding: 6px 16px; border-radius: 100px;
+    font-size: 13px; font-weight: 500; margin-bottom: 28px;
+  }
+  .hero-badge::before { content: ''; width: 7px; height: 7px; border-radius: 50%; background: var(--accent); animation: pulse 2s infinite; }
+  @keyframes pulse { 0%,100%{opacity:1;} 50%{opacity:.3;} }
+  h1 {
+    font-family: var(--heading);
+    font-size: clamp(56px, 8vw, 100px);
+    line-height: .95;
+    letter-spacing: 2px;
+    margin-bottom: 24px;
+    color: #fff;
+  }
+  h1 .accent { color: var(--accent); }
+  h1 .accent2 { color: var(--accent2); }
+  .hero-sub {
+    font-size: 18px; color: var(--muted); line-height: 1.7;
+    max-width: 520px; margin-bottom: 40px;
+  }
+  .hero-actions { display: flex; gap: 16px; flex-wrap: wrap; }
+  .btn-primary {
+    background: var(--accent); color: var(--bg);
+    padding: 16px 36px; border-radius: 8px;
+    font-weight: 700; font-size: 16px; text-decoration: none;
+    transition: all .2s; border: none; cursor: pointer;
+    font-family: var(--body);
+  }
+  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 12px 40px rgba(0,212,170,.3); }
+  .btn-secondary {
+    background: transparent; color: var(--text);
+    padding: 16px 36px; border-radius: 8px;
+    font-weight: 600; font-size: 16px; text-decoration: none;
+    border: 1px solid var(--border); cursor: pointer;
+    transition: all .2s; font-family: var(--body);
+  }
+  .btn-secondary:hover { border-color: var(--accent); color: var(--accent); }
+
+  /* LIVE TICKER */
+  .ticker-wrap {
+    background: var(--surface);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    overflow: hidden; padding: 12px 0;
+  }
+  .ticker-track {
+    display: flex; gap: 60px;
+    animation: ticker 30s linear infinite;
+    white-space: nowrap;
+  }
+  @keyframes ticker { 0%{transform:translateX(0);} 100%{transform:translateX(-50%);} }
+  .ticker-item {
+    display: flex; align-items: center; gap: 10px;
+    font-family: var(--mono); font-size: 13px;
+  }
+  .ticker-symbol { color: var(--text); font-weight: 600; }
+  .ticker-price { color: var(--muted); }
+  .ticker-change.up { color: var(--green); }
+  .ticker-change.down { color: var(--red); }
+
+  /* MARKET DASHBOARD */
+  section { padding: 80px 40px; }
+  .section-label {
+    font-family: var(--mono); font-size: 12px; color: var(--accent);
+    letter-spacing: 3px; text-transform: uppercase; margin-bottom: 12px;
+  }
+  .section-title {
+    font-family: var(--heading); font-size: clamp(36px, 5vw, 60px);
+    color: #fff; letter-spacing: 1px; margin-bottom: 16px;
+  }
+  .section-sub { color: var(--muted); font-size: 16px; max-width: 500px; line-height: 1.7; margin-bottom: 48px; }
+
+  /* MARKET TABS */
+  .market-tabs {
+    display: flex; gap: 8px; flex-wrap: wrap;
+    margin-bottom: 24px;
+  }
+  .market-tab {
+    background: var(--card); border: 1px solid var(--border);
+    color: var(--muted); padding: 10px 20px; border-radius: 8px;
+    font-size: 13px; font-weight: 600; cursor: pointer;
+    font-family: var(--body); transition: all .2s;
+  }
+  .market-tab:hover { border-color: var(--accent); color: var(--accent); }
+  .market-tab.active { background: var(--accent); border-color: var(--accent); color: var(--bg); }
+
+  /* MARKET TABLE */
+  .market-table-wrap {
+    border: 1px solid var(--border); border-radius: 16px;
+    overflow: hidden; margin-bottom: 16px;
+    overflow-x: auto;
+  }
+  .market-table {
+    width: 100%; border-collapse: collapse;
+    font-size: 14px;
+  }
+  .market-table thead tr {
+    background: rgba(0,212,170,.04);
+    border-bottom: 1px solid var(--border);
+  }
+  .market-table th {
+    padding: 14px 18px; text-align: left;
+    font-size: 11px; font-weight: 700; letter-spacing: 1px;
+    color: var(--muted); text-transform: uppercase;
+    white-space: nowrap;
+  }
+  .market-table td { padding: 14px 18px; border-bottom: 1px solid rgba(30,45,61,.6); vertical-align: middle; }
+  .market-table tbody tr:last-child td { border-bottom: none; }
+  .market-table tbody tr { transition: background .15s; }
+  .market-table tbody tr:hover { background: rgba(0,212,170,.03); }
+
+  .sym-cell { display: flex; align-items: center; gap: 12px; }
+  .sym-icon {
+    width: 36px; height: 36px; border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 16px; flex-shrink: 0;
+  }
+  .sym-ticker { font-family: var(--mono); font-weight: 600; font-size: 14px; color: #fff; }
+  .sym-exchange { font-size: 11px; color: var(--muted); margin-top: 1px; }
+  .sym-name { font-size: 13px; color: var(--muted); }
+  .price-cell { font-family: var(--mono); font-weight: 600; font-size: 15px; color: #fff; }
+  .change-cell { font-family: var(--mono); font-size: 13px; white-space: nowrap; }
+  .change-cell.up { color: var(--green); }
+  .change-cell.down { color: var(--red); }
+
+  /* SPARK LINE */
+  .spark-wrap { width: 90px; height: 36px; }
+  .spark-wrap svg { width: 100%; height: 100%; }
+
+  /* TREND SIGNAL */
+  .signal-badge {
+    display: inline-flex; align-items: center; gap: 5px;
+    padding: 4px 10px; border-radius: 6px;
+    font-size: 11px; font-weight: 700; letter-spacing: .5px;
+    white-space: nowrap;
+  }
+  .signal-strong-buy { background: rgba(34,197,94,.15); color: #4ade80; border: 1px solid rgba(34,197,94,.25); }
+  .signal-buy { background: rgba(34,197,94,.08); color: #86efac; border: 1px solid rgba(34,197,94,.15); }
+  .signal-neutral { background: rgba(100,116,139,.15); color: var(--muted); border: 1px solid rgba(100,116,139,.2); }
+  .signal-sell { background: rgba(239,68,68,.08); color: #fca5a5; border: 1px solid rgba(239,68,68,.15); }
+  .signal-strong-sell { background: rgba(239,68,68,.15); color: #f87171; border: 1px solid rgba(239,68,68,.25); }
+
+  /* PRO COLUMN */
+  .pro-col { color: var(--accent) !important; }
+  .pro-pill {
+    background: var(--accent); color: var(--bg);
+    padding: 2px 7px; border-radius: 4px;
+    font-size: 9px; font-weight: 800; letter-spacing: 1px;
+    margin-left: 4px; vertical-align: middle;
+  }
+  .pro-cell {
+    position: relative; min-width: 220px;
+  }
+  .pro-blur-content {
+    filter: blur(5px); pointer-events: none; user-select: none;
+    font-size: 12px; color: var(--muted); line-height: 1.5;
+  }
+  .pro-cell-overlay {
+    position: absolute; inset: 0;
+    display: flex; align-items: center; justify-content: center; gap: 6px;
+    background: rgba(8,12,16,.5);
+    border-radius: 6px;
+  }
+  .pro-cell-overlay a {
+    font-size: 11px; font-weight: 700; color: var(--accent);
+    text-decoration: none; display: flex; align-items: center; gap: 4px;
+  }
+  .pro-cell-overlay a:hover { text-decoration: underline; }
+
+  /* PRO NUDGE BAR */
+  .pro-nudge {
+    background: linear-gradient(135deg, rgba(0,212,170,.06), rgba(245,158,11,.04));
+    border: 1px solid rgba(0,212,170,.2);
+    border-radius: 12px; padding: 18px 24px;
+    display: flex; align-items: center; justify-content: space-between; gap: 20px;
+    flex-wrap: wrap;
+  }
+  .pro-nudge-left { display: flex; align-items: flex-start; gap: 14px; }
+
+  /* TREND BAR */
+  .trend-bar-wrap { display: flex; align-items: center; gap: 6px; }
+  .trend-bar {
+    width: 60px; height: 6px; border-radius: 3px;
+    background: var(--border); overflow: hidden; position: relative;
+  }
+  .trend-bar-fill { height: 100%; border-radius: 3px; transition: width .5s ease; }
+  .trend-label { font-size: 11px; font-family: var(--mono); color: var(--muted); }
+
+  @media(max-width: 768px) {
+    .market-table th:nth-child(2), .market-table td:nth-child(2),
+    .market-table th:nth-child(7), .market-table td:nth-child(7) { display: none; }
+    .pro-nudge { flex-direction: column; }
+  }
+  .market-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 24px;
+    position: relative;
+    overflow: hidden;
+    transition: border-color .2s, transform .2s;
+    cursor: pointer;
+  }
+  .market-card:hover { border-color: var(--accent); transform: translateY(-4px); }
+  .market-card::before {
+    content: '';
+    position: absolute; top: 0; left: 0; right: 0; height: 2px;
+    background: linear-gradient(90deg, var(--accent), transparent);
+    opacity: 0; transition: opacity .2s;
+  }
+  .market-card:hover::before { opacity: 1; }
+  .card-top { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 16px; }
+  .card-symbol { font-family: var(--mono); font-weight: 600; font-size: 14px; color: var(--text); }
+  .card-type {
+    font-size: 10px; padding: 3px 8px; border-radius: 4px;
+    font-weight: 600; letter-spacing: 1px;
+    background: rgba(0,212,170,.1); color: var(--accent);
+  }
+  .card-price { font-family: var(--mono); font-size: 26px; font-weight: 600; color: #fff; margin-bottom: 8px; }
+  .card-change { font-family: var(--mono); font-size: 13px; display: flex; align-items: center; gap: 6px; }
+  .card-change.up { color: var(--green); }
+  .card-change.down { color: var(--red); }
+  .mini-chart { margin-top: 16px; height: 48px; }
+  .mini-chart svg { width: 100%; height: 100%; }
+
+  /* COURSES */
+  .courses-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 24px; }
+  .course-card {
+    background: var(--card); border: 1px solid var(--border); border-radius: 16px;
+    overflow: hidden; transition: all .3s;
+  }
+  .course-card:hover { border-color: var(--accent); transform: translateY(-6px); box-shadow: 0 20px 60px rgba(0,0,0,.5); }
+  .course-thumb {
+    height: 160px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 64px;
+    position: relative; overflow: hidden;
+  }
+  .course-body { padding: 24px; }
+  .course-tag {
+    display: inline-block; padding: 4px 10px; border-radius: 4px;
+    font-size: 11px; font-weight: 700; letter-spacing: 1px;
+    margin-bottom: 12px;
+  }
+  .tag-futures { background: rgba(245,158,11,.15); color: var(--accent2); }
+  .tag-options { background: rgba(139,92,246,.15); color: #a78bfa; }
+  .tag-stocks { background: rgba(0,212,170,.15); color: var(--accent); }
+  .tag-crypto { background: rgba(239,68,68,.15); color: #f87171; }
+  .tag-forex { background: rgba(59,130,246,.15); color: #60a5fa; }
+  .tag-basics { background: rgba(34,197,94,.15); color: var(--green); }
+  .course-title { font-size: 18px; font-weight: 600; color: #fff; margin-bottom: 8px; line-height: 1.3; }
+  .course-desc { font-size: 14px; color: var(--muted); line-height: 1.6; margin-bottom: 16px; }
+  .course-meta { display: flex; justify-content: space-between; align-items: center; }
+  .course-lessons { font-size: 12px; color: var(--muted); font-family: var(--mono); }
+  .course-level {
+    font-size: 11px; font-weight: 600;
+    padding: 3px 10px; border-radius: 4px;
+    background: rgba(255,255,255,.05); color: var(--muted);
+  }
+
+  /* LOCKED COURSES */
+  .course-card.locked { position: relative; }
+  .course-card.locked .course-body,
+  .course-card.locked .course-thumb { filter: blur(2px); pointer-events: none; user-select: none; }
+  .lock-overlay {
+    position: absolute; inset: 0;
+    background: rgba(8,12,16,.75);
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    gap: 10px; border-radius: 16px;
+    backdrop-filter: blur(2px);
+    z-index: 2;
+  }
+  .lock-icon { font-size: 32px; }
+  .lock-text { font-size: 13px; color: var(--muted); font-weight: 500; }
+  .lock-btn {
+    background: var(--accent); color: var(--bg);
+    border: none; border-radius: 8px;
+    padding: 10px 22px; font-weight: 700; font-size: 13px;
+    cursor: pointer; font-family: var(--body);
+    transition: opacity .2s; text-decoration: none;
+  }
+  .lock-btn:hover { opacity: .85; }
+
+  /* COURSES SECTION BANNER */
+  .courses-lock-banner {
+    background: linear-gradient(135deg, rgba(0,212,170,.08), rgba(245,158,11,.06));
+    border: 1px solid rgba(0,212,170,.2);
+    border-radius: 14px;
+    padding: 20px 28px;
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 20px; flex-wrap: wrap;
+    margin-bottom: 32px;
+  }
+  .banner-left { display: flex; align-items: center; gap: 14px; }
+  .banner-icon { font-size: 28px; }
+  .banner-title { font-size: 15px; font-weight: 600; color: #fff; margin-bottom: 2px; }
+  .banner-sub { font-size: 13px; color: var(--muted); }
+
+  /* FREE PLAN TAG */
+  .free-badge {
+    position: absolute; top: -14px; left: 50%; transform: translateX(-50%);
+    background: var(--muted); color: #fff;
+    padding: 4px 20px; border-radius: 100px;
+    font-size: 12px; font-weight: 700; letter-spacing: 1px;
+    white-space: nowrap;
+  }
+
+  /* PRICING */
+  .pricing-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px; max-width: 900px; margin: 0 auto; }
+  .price-card {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 20px; padding: 40px 32px; text-align: center;
+    transition: all .3s; position: relative;
+  }
+  .price-card.featured {
+    border-color: var(--accent);
+    background: linear-gradient(135deg, rgba(0,212,170,.05), var(--card));
+  }
+  .featured-badge {
+    position: absolute; top: -14px; left: 50%; transform: translateX(-50%);
+    background: var(--accent); color: var(--bg);
+    padding: 4px 20px; border-radius: 100px;
+    font-size: 12px; font-weight: 700; letter-spacing: 1px;
+    white-space: nowrap;
+  }
+  .price-name { font-family: var(--heading); font-size: 28px; color: #fff; margin-bottom: 8px; letter-spacing: 1px; }
+  .price-amount { font-family: var(--mono); font-size: 52px; font-weight: 600; color: #fff; margin: 20px 0 4px; }
+  .price-amount span { font-size: 20px; color: var(--muted); }
+  .price-period { font-size: 13px; color: var(--muted); margin-bottom: 32px; }
+  .price-features { list-style: none; text-align: left; margin-bottom: 32px; display: flex; flex-direction: column; gap: 12px; }
+  .price-features li { display: flex; align-items: center; gap: 10px; font-size: 14px; color: var(--muted); }
+  .price-features li::before { content: '✓'; color: var(--accent); font-weight: 700; flex-shrink: 0; }
+  .price-features li.no::before { content: '✗'; color: var(--red); }
+  .price-features li.no { opacity: .5; }
+  .btn-plan {
+    width: 100%; padding: 14px; border-radius: 10px;
+    font-weight: 700; font-size: 15px; cursor: pointer;
+    border: none; font-family: var(--body); transition: all .2s;
+  }
+  .btn-plan.primary { background: var(--accent); color: var(--bg); }
+  .btn-plan.primary:hover { opacity: .85; transform: translateY(-2px); }
+  .btn-plan.outline { background: transparent; color: var(--text); border: 1px solid var(--border); }
+  .btn-plan.outline:hover { border-color: var(--accent); color: var(--accent); }
+
+  /* AI CHAT */
+  .ai-section { background: var(--surface); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+  .ai-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center; }
+  .ai-chat-demo {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 20px; overflow: hidden;
+  }
+  .chat-header {
+    padding: 16px 20px;
+    background: rgba(0,212,170,.05);
+    border-bottom: 1px solid var(--border);
+    display: flex; align-items: center; gap: 10px;
+  }
+  .chat-avatar {
+    width: 32px; height: 32px; border-radius: 50%;
+    background: linear-gradient(135deg, var(--accent), #0099ff);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 16px;
+  }
+  .chat-bot-name { font-weight: 600; font-size: 14px; color: #fff; }
+  .chat-status { font-size: 11px; color: var(--accent); display: flex; align-items: center; gap: 4px; }
+  .chat-status::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); }
+  .chat-messages { padding: 20px; display: flex; flex-direction: column; gap: 16px; min-height: 300px; max-height: 400px; overflow-y: auto; }
+  .msg { display: flex; gap: 10px; animation: fadeUp .3s ease; }
+  @keyframes fadeUp { from{opacity:0;transform:translateY(8px);} to{opacity:1;transform:none;} }
+  .msg.user { flex-direction: row-reverse; }
+  .msg-bubble {
+    max-width: 75%; padding: 12px 16px; border-radius: 16px;
+    font-size: 14px; line-height: 1.5;
+  }
+  .msg.bot .msg-bubble { background: rgba(0,212,170,.08); border: 1px solid rgba(0,212,170,.2); color: var(--text); border-radius: 4px 16px 16px 16px; }
+  .msg.user .msg-bubble { background: var(--accent); color: var(--bg); font-weight: 500; border-radius: 16px 4px 16px 16px; }
+  .msg-avatar { width: 28px; height: 28px; border-radius: 50%; flex-shrink: 0; display: flex; align-items: center; justify-content: center; font-size: 13px; }
+  .msg.bot .msg-avatar { background: linear-gradient(135deg, var(--accent), #0099ff); }
+  .msg.user .msg-avatar { background: rgba(255,255,255,.1); }
+  .chat-input-area { padding: 16px 20px; border-top: 1px solid var(--border); display: flex; gap: 10px; }
+  .chat-input {
+    flex: 1; background: rgba(255,255,255,.05); border: 1px solid var(--border);
+    border-radius: 10px; padding: 12px 16px; color: var(--text);
+    font-family: var(--body); font-size: 14px; outline: none;
+    transition: border-color .2s;
+  }
+  .chat-input:focus { border-color: var(--accent); }
+  .chat-input::placeholder { color: var(--muted); }
+  .chat-send {
+    background: var(--accent); color: var(--bg); border: none;
+    border-radius: 10px; padding: 12px 18px; cursor: pointer;
+    font-size: 18px; transition: opacity .2s; flex-shrink: 0;
+  }
+  .chat-send:hover { opacity: .85; }
+  .typing { display: flex; gap: 4px; align-items: center; padding: 4px 0; }
+  .typing span { width: 6px; height: 6px; border-radius: 50%; background: var(--accent); opacity: .4; animation: blink 1.2s infinite; }
+  .typing span:nth-child(2) { animation-delay: .2s; }
+  .typing span:nth-child(3) { animation-delay: .4s; }
+  @keyframes blink { 0%,100%{opacity:.4;} 50%{opacity:1;} }
+
+  /* STATS */
+  .stats-bar {
+    display: grid; grid-template-columns: repeat(4, 1fr);
+    border: 1px solid var(--border); border-radius: 16px;
+    overflow: hidden; margin-bottom: 80px;
+  }
+  .stat-item {
+    padding: 32px; border-right: 1px solid var(--border); text-align: center;
+  }
+  .stat-item:last-child { border-right: none; }
+  .stat-number { font-family: var(--heading); font-size: 48px; color: var(--accent); letter-spacing: 1px; }
+  .stat-label { font-size: 13px; color: var(--muted); margin-top: 4px; }
+
+  /* FOOTER */
+  footer {
+    background: var(--surface); border-top: 1px solid var(--border);
+    padding: 40px 40px; display: flex; align-items: center;
+    justify-content: space-between; flex-wrap: gap;
+  }
+  .footer-logo { font-family: var(--heading); font-size: 24px; color: var(--accent); letter-spacing: 2px; }
+  .footer-note { font-size: 13px; color: var(--muted); }
+  .footer-links { display: flex; gap: 24px; }
+  .footer-links a { font-size: 13px; color: var(--muted); text-decoration: none; transition: color .2s; }
+  .footer-links a:hover { color: var(--accent); }
+
+  /* RESPONSIVE */
+  @media(max-width: 768px) {
+    nav { padding: 14px 20px; }
+    .nav-links { display: none; }
+    section { padding: 60px 20px; }
+    .hero { padding: 100px 20px 60px; }
+    .stats-bar { grid-template-columns: repeat(2, 1fr); }
+    .stat-item:nth-child(2) { border-right: none; }
+    .ai-layout { grid-template-columns: 1fr; }
+    footer { flex-direction: column; gap: 20px; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="logo">TRADE<span>MASTER</span> PRO</div>
+  <div class="nav-links">
+    <a href="#markets">Markets</a>
+    <a href="#courses">Courses</a>
+    <a href="#ai">AI Assistant</a>
+    <a href="#pricing">Pricing</a>
+    <a class="nav-cta" href="#pricing">Start Trading →</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-grid"></div>
+  <div class="hero-glow"></div>
+  <div class="hero-content">
+    <div class="hero-badge">🟢 Live Markets — Updated in Real-Time</div>
+    <h1>MASTER<br>THE <span class="accent">MARKET.</span><br>TRADE<br><span class="accent2">SMARTER.</span></h1>
+    <p class="hero-sub">Professional trading courses covering Futures, Options, Stocks, Crypto & Forex — paired with live market data and your personal AI trading assistant.</p>
+    <div class="hero-actions">
+      <a href="#pricing" class="btn-primary">Start Free — No Card Needed</a>
+      <a href="#courses" class="btn-secondary">Browse Courses</a>
+    </div>
+  </div>
+</section>
+
+<!-- LIVE TICKER -->
+<div class="ticker-wrap">
+  <div class="ticker-track" id="ticker"></div>
+</div>
+
+<!-- STATS -->
+<section>
+  <div class="stats-bar">
+    <div class="stat-item"><div class="stat-number">12K+</div><div class="stat-label">Active Traders</div></div>
+    <div class="stat-item"><div class="stat-number">48</div><div class="stat-label">Expert Courses</div></div>
+    <div class="stat-item"><div class="stat-number">24/7</div><div class="stat-label">AI Support</div></div>
+    <div class="stat-item"><div class="stat-number">98%</div><div class="stat-label">Satisfaction Rate</div></div>
+  </div>
+
+  <!-- MARKETS -->
+  <div id="markets">
+    <div class="section-label">// Live Market Data</div>
+    <div class="section-title">LIVE MARKET<br>DASHBOARD</div>
+    <p class="section-sub">Real-time prices, trend signals, and momentum indicators across every asset class. Updates every 5 seconds.</p>
+
+    <!-- TABS -->
+    <div class="market-tabs">
+      <button class="market-tab active" onclick="switchTab('STOCKS')">📊 Stocks</button>
+      <button class="market-tab" onclick="switchTab('ETF')">🏦 ETFs</button>
+      <button class="market-tab" onclick="switchTab('CRYPTO')">₿ Crypto</button>
+      <button class="market-tab" onclick="switchTab('FUTURES')">🔮 Futures</button>
+      <button class="market-tab" onclick="switchTab('FOREX')">💱 Forex</button>
+    </div>
+
+    <!-- FREE MARKET TABLE -->
+    <div class="market-table-wrap">
+      <table class="market-table" id="marketTable">
+        <thead>
+          <tr>
+            <th>Symbol</th>
+            <th>Name</th>
+            <th>Price</th>
+            <th>Change</th>
+            <th>Trend</th>
+            <th>Signal</th>
+            <th class="pro-col">🔒 AI Analysis <span class="pro-pill">PRO</span></th>
+          </tr>
+        </thead>
+        <tbody id="marketTableBody"></tbody>
+      </table>
+    </div>
+
+    <!-- PRO UPGRADE NUDGE -->
+    <div class="pro-nudge">
+      <div class="pro-nudge-left">
+        <span style="font-size:20px;">🔒</span>
+        <div>
+          <div style="font-weight:600;color:#fff;font-size:14px;">Unlock AI Market Analysis</div>
+          <div style="font-size:13px;color:var(--muted);margin-top:2px;">Get AI-powered price predictions, entry/exit signals, support & resistance levels, and sentiment scores — live.</div>
+        </div>
+      </div>
+      <a href="#pricing" class="lock-btn">Upgrade to Pro →</a>
+    </div>
+  </div>
+</section>
+
+<!-- COURSES -->
+<section id="courses" style="background: var(--surface); border-top: 1px solid var(--border);">
+  <div class="section-label">// Education Library</div>
+  <div class="section-title">LEARN EVERY<br>TRADING STYLE</div>
+  <p class="section-sub">Structured courses for every type of trader — beginner to professional. Go deep on any strategy.</p>
+
+  <div class="courses-lock-banner">
+    <div class="banner-left">
+      <div class="banner-icon">🔒</div>
+      <div>
+        <div class="banner-title">Courses require a paid plan</div>
+        <div class="banner-sub">You're on the Free plan — upgrade to unlock all 48 courses, the AI assistant, and live sessions.</div>
+      </div>
+    </div>
+    <a href="#pricing" class="lock-btn">Upgrade to Starter →</a>
+  </div>
+
+  <div class="courses-grid">
+    <div class="course-card locked">
+      <div class="lock-overlay">
+        <div class="lock-icon">🔒</div>
+        <div class="lock-text">Paid plan required</div>
+        <a href="#pricing" class="lock-btn">Unlock Courses</a>
+      </div>
+      <div class="course-thumb" style="background: linear-gradient(135deg, #1a1200, #332200);">📈</div>
+      <div class="course-body">
+        <span class="course-tag tag-basics">BASICS</span>
+        <div class="course-title">Trading 101: The Foundation</div>
+        <div class="course-desc">Master charts, candlesticks, support/resistance, and order types before touching real money.</div>
+        <div class="course-meta"><span class="course-lessons">📚 12 lessons</span><span class="course-level">Beginner</span></div>
+      </div>
+    </div>
+    <div class="course-card locked">
+      <div class="lock-overlay">
+        <div class="lock-icon">🔒</div>
+        <div class="lock-text">Paid plan required</div>
+        <a href="#pricing" class="lock-btn">Unlock Courses</a>
+      </div>
+      <div class="course-thumb" style="background: linear-gradient(135deg, #0d1a10, #0a2810);">🔮</div>
+      <div class="course-body">
+        <span class="course-tag tag-futures">FUTURES</span>
+        <div class="course-title">Futures Trading Mastery</div>
+        <div class="course-desc">ES, NQ, CL, GC — learn how to trade futures contracts with leverage, margin, and risk management.</div>
+        <div class="course-meta"><span class="course-lessons">📚 18 lessons</span><span class="course-level">Intermediate</span></div>
+      </div>
+    </div>
+    <div class="course-card locked">
+      <div class="lock-overlay">
+        <div class="lock-icon">🔒</div>
+        <div class="lock-text">Paid plan required</div>
+        <a href="#pricing" class="lock-btn">Unlock Courses</a>
+      </div>
+      <div class="course-thumb" style="background: linear-gradient(135deg, #150d20, #220f35);">⚡</div>
+      <div class="course-body">
+        <span class="course-tag tag-options">OPTIONS</span>
+        <div class="course-title">Options Strategy Playbook</div>
+        <div class="course-desc">Calls, puts, spreads, iron condors, straddles — every strategy explained with real examples.</div>
+        <div class="course-meta"><span class="course-lessons">📚 22 lessons</span><span class="course-level">Intermediate</span></div>
+      </div>
+    </div>
+    <div class="course-card locked">
+      <div class="lock-overlay">
+        <div class="lock-icon">🔒</div>
+        <div class="lock-text">Paid plan required</div>
+        <a href="#pricing" class="lock-btn">Unlock Courses</a>
+      </div>
+      <div class="course-thumb" style="background: linear-gradient(135deg, #001a14, #002a20);">📊</div>
+      <div class="course-body">
+        <span class="course-tag tag-stocks">STOCKS</span>
+        <div class="course-title">Stock Swing Trading</div>
+        <div class="course-desc">Identify momentum, trade breakouts, and hold positions for days or weeks with confidence.</div>
+        <div class="course-meta"><span class="course-lessons">📚 15 lessons</span><span class="course-level">All Levels</span></div>
+      </div>
+    </div>
+    <div class="course-card locked">
+      <div class="lock-overlay">
+        <div class="lock-icon">🔒</div>
+        <div class="lock-text">Paid plan required</div>
+        <a href="#pricing" class="lock-btn">Unlock Courses</a>
+      </div>
+      <div class="course-thumb" style="background: linear-gradient(135deg, #1a0a00, #2a1000);">₿</div>
+      <div class="course-body">
+        <span class="course-tag tag-crypto">CRYPTO</span>
+        <div class="course-title">Crypto Trading: Full Playbook</div>
+        <div class="course-desc">Spot, perpetual futures, DeFi, and on-chain analysis for Bitcoin, Ethereum, and altcoins.</div>
+        <div class="course-meta"><span class="course-lessons">📚 20 lessons</span><span class="course-level">Intermediate</span></div>
+      </div>
+    </div>
+    <div class="course-card locked">
+      <div class="lock-overlay">
+        <div class="lock-icon">🔒</div>
+        <div class="lock-text">Paid plan required</div>
+        <a href="#pricing" class="lock-btn">Unlock Courses</a>
+      </div>
+      <div class="course-thumb" style="background: linear-gradient(135deg, #001520, #002030);">💱</div>
+      <div class="course-body">
+        <span class="course-tag tag-forex">FOREX</span>
+        <div class="course-title">Forex & Currency Markets</div>
+        <div class="course-desc">Trade EUR/USD, GBP/JPY and more using technical analysis, news trading, and session timing.</div>
+        <div class="course-meta"><span class="course-lessons">📚 16 lessons</span><span class="course-level">Intermediate</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- AI ASSISTANT -->
+<section class="ai-section" id="ai">
+  <div class="ai-layout">
+    <div>
+      <div class="section-label">// AI Trading Assistant</div>
+      <div class="section-title">YOUR PERSONAL<br>TRADING AI</div>
+      <p class="section-sub">Ask anything — from beginner questions to advanced strategy breakdowns. Available 24/7, always learning, always accurate.</p>
+      <ul style="list-style:none;display:flex;flex-direction:column;gap:14px;margin-top:32px;">
+        <li style="display:flex;gap:12px;align-items:flex-start;">
+          <span style="color:var(--accent);font-size:20px;flex-shrink:0;">🧠</span>
+          <div><strong style="color:#fff;">Strategy Explanations</strong><br><span style="color:var(--muted);font-size:14px;">Get any trading concept broken down in plain language.</span></div>
+        </li>
+        <li style="display:flex;gap:12px;align-items:flex-start;">
+          <span style="color:var(--accent);font-size:20px;flex-shrink:0;">📉</span>
+          <div><strong style="color:#fff;">Chart & Setup Analysis</strong><br><span style="color:var(--muted);font-size:14px;">Describe a chart pattern and get an AI read on it instantly.</span></div>
+        </li>
+        <li style="display:flex;gap:12px;align-items:flex-start;">
+          <span style="color:var(--accent);font-size:20px;flex-shrink:0;">🛡️</span>
+          <div><strong style="color:#fff;">Risk Management Help</strong><br><span style="color:var(--muted);font-size:14px;">Position sizing, stop loss placement, and risk/reward ratios.</span></div>
+        </li>
+      </ul>
+    </div>
+    <div class="ai-chat-demo">
+      <div class="chat-header">
+        <div class="chat-avatar">🤖</div>
+        <div>
+          <div class="chat-bot-name">TradeMaster AI</div>
+          <div class="chat-status">Online & Ready</div>
+        </div>
+      </div>
+      <div class="chat-messages" id="chatMessages">
+        <div class="msg bot">
+          <div class="msg-avatar">🤖</div>
+          <div class="msg-bubble">Hey! I'm your TradeMaster AI. Ask me anything about trading — strategies, market concepts, risk management, you name it. 📊</div>
+        </div>
+      </div>
+      <div class="chat-input-area">
+        <input class="chat-input" id="chatInput" placeholder="Ask me anything about trading..." onkeydown="if(event.key==='Enter')sendChat()">
+        <button class="chat-send" onclick="sendChat()">➤</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section id="pricing">
+  <div style="text-align:center;margin-bottom:60px;">
+    <div class="section-label" style="text-align:center;">// Membership Plans</div>
+    <div class="section-title">PICK YOUR PLAN</div>
+    <p class="section-sub" style="margin:0 auto;">Cancel anytime. No hidden fees. Full access from day one.</p>
+  </div>
+  <div class="pricing-grid" style="max-width:1200px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));">
+    <div class="price-card" style="position:relative;">
+      <div class="free-badge">FREE</div>
+      <div class="price-name">BASIC</div>
+      <div class="price-amount" style="font-size:42px;"><span style="font-size:18px;">$</span>0</div>
+      <div class="price-period">forever free</div>
+      <ul class="price-features">
+        <li>Live market dashboard</li>
+        <li>Real-time price ticker</li>
+        <li>12 market assets tracked</li>
+        <li class="no">Any courses</li>
+        <li class="no">AI trading assistant</li>
+        <li class="no">Live trading sessions</li>
+      </ul>
+      <button class="btn-plan outline">Sign Up Free</button>
+    </div>
+      <div class="price-name">STARTER</div>
+      <div class="price-amount"><span>$</span>29</div>
+      <div class="price-period">per month</div>
+      <ul class="price-features">
+        <li>Access to 20 beginner courses</li>
+        <li>Live market dashboard</li>
+        <li>AI assistant (50 msgs/day)</li>
+        <li class="no">Advanced strategy courses</li>
+        <li class="no">Live trading sessions</li>
+        <li class="no">1-on-1 coaching calls</li>
+      </ul>
+      <button class="btn-plan outline">Get Started</button>
+    </div>
+    <div class="price-card featured">
+      <div class="featured-badge">MOST POPULAR</div>
+      <div class="price-name">PRO</div>
+      <div class="price-amount"><span>$</span>79</div>
+      <div class="price-period">per month</div>
+      <ul class="price-features">
+        <li>All 48 courses unlocked</li>
+        <li>Live market dashboard</li>
+        <li>AI assistant (unlimited)</li>
+        <li>Advanced strategy courses</li>
+        <li>Live trading sessions weekly</li>
+        <li class="no">1-on-1 coaching calls</li>
+      </ul>
+      <button class="btn-plan primary">Go Pro →</button>
+    </div>
+    <div class="price-card">
+      <div class="price-name">ELITE</div>
+      <div class="price-amount"><span>$</span>199</div>
+      <div class="price-period">per month</div>
+      <ul class="price-features">
+        <li>Everything in Pro</li>
+        <li>Priority AI responses</li>
+        <li>Daily live sessions</li>
+        <li>2× monthly coaching calls</li>
+        <li>Private Discord community</li>
+        <li>Trade alerts & setups</li>
+      </ul>
+      <button class="btn-plan outline">Go Elite</button>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">TRADEMASTER PRO</div>
+  <div class="footer-note">© 2026 TradeMaster Pro. Not financial advice. Trade responsibly.</div>
+  <div class="footer-links">
+    <a href="#">Terms</a>
+    <a href="#">Privacy</a>
+    <a href="#">Support</a>
+  </div>
+</footer>
+
+<script>
+// ─── FULL MARKET DATA ────────────────────────────────────────────────────────
+const ALL_MARKETS = {
+  STOCKS: [
+    { symbol:'AAPL', name:'Apple Inc.',          exchange:'NASDAQ', icon:'🍎', price:213.45,  vol:'HIGH',   sector:'Tech' },
+    { symbol:'MSFT', name:'Microsoft Corp.',     exchange:'NASDAQ', icon:'🪟', price:378.20,  vol:'HIGH',   sector:'Tech' },
+    { symbol:'NVDA', name:'NVIDIA Corp.',        exchange:'NASDAQ', icon:'💚', price:875.50,  vol:'HIGH',   sector:'Semis' },
+    { symbol:'TSLA', name:'Tesla Inc.',          exchange:'NASDAQ', icon:'⚡', price:248.70,  vol:'HIGH',   sector:'EV' },
+    { symbol:'AMZN', name:'Amazon.com Inc.',     exchange:'NASDAQ', icon:'📦', price:198.30,  vol:'MED',    sector:'E-Comm' },
+    { symbol:'GOOGL', name:'Alphabet Inc.',      exchange:'NASDAQ', icon:'🔍', price:172.80,  vol:'MED',    sector:'Tech' },
+    { symbol:'META', name:'Meta Platforms',      exchange:'NASDAQ', icon:'👤', price:562.40,  vol:'HIGH',   sector:'Social' },
+    { symbol:'JPM',  name:'JPMorgan Chase',      exchange:'NYSE',   icon:'🏦', price:234.10,  vol:'MED',    sector:'Finance' },
+    { symbol:'BAC',  name:'Bank of America',     exchange:'NYSE',   icon:'💳', price:42.80,   vol:'MED',    sector:'Finance' },
+    { symbol:'DIS',  name:'Walt Disney Co.',     exchange:'NYSE',   icon:'🏰', price:98.60,   vol:'LOW',    sector:'Media' },
+    { symbol:'NFLX', name:'Netflix Inc.',        exchange:'NASDAQ', icon:'🎬', price:634.20,  vol:'MED',    sector:'Streaming' },
+    { symbol:'AMD',  name:'Advanced Micro Dev.', exchange:'NASDAQ', icon:'🔴', price:128.90,  vol:'HIGH',   sector:'Semis' },
+  ],
+  ETF: [
+    { symbol:'SPY',  name:'SPDR S&P 500 ETF',   exchange:'NYSE',   icon:'📈', price:582.30,  vol:'HIGH',   sector:'Broad Market' },
+    { symbol:'QQQ',  name:'Invesco Nasdaq ETF',  exchange:'NASDAQ', icon:'💎', price:487.60,  vol:'HIGH',   sector:'Tech' },
+    { symbol:'IWM',  name:'iShares Russell 2000',exchange:'NYSE',   icon:'🔹', price:208.40,  vol:'MED',    sector:'Small Cap' },
+    { symbol:'VTI',  name:'Vanguard Total Mkt',  exchange:'NYSE',   icon:'🌐', price:252.80,  vol:'MED',    sector:'Total Market' },
+    { symbol:'GLD',  name:'SPDR Gold Shares',    exchange:'NYSE',   icon:'🥇', price:241.60,  vol:'MED',    sector:'Commodities' },
+    { symbol:'XLF',  name:'Financial Select ETF',exchange:'NYSE',   icon:'💰', price:48.20,   vol:'MED',    sector:'Financials' },
+    { symbol:'ARKK', name:'ARK Innovation ETF',  exchange:'NYSE',   icon:'🚀', price:48.90,   vol:'HIGH',   sector:'Disruptive' },
+    { symbol:'SQQQ', name:'ProShares UltraPro',  exchange:'NASDAQ', icon:'🐻', price:11.40,   vol:'HIGH',   sector:'Inverse' },
+    { symbol:'TLT',  name:'iShares 20Y Treasury',exchange:'NASDAQ', icon:'🏛️', price:94.20,   vol:'MED',    sector:'Bonds' },
+    { symbol:'XLE',  name:'Energy Select ETF',   exchange:'NYSE',   icon:'⚙️', price:94.80,   vol:'MED',    sector:'Energy' },
+  ],
+  CRYPTO: [
+    { symbol:'BTC',  name:'Bitcoin',             exchange:'CRYPTO', icon:'₿',  price:87320.00,vol:'HIGH',   sector:'Layer 1' },
+    { symbol:'ETH',  name:'Ethereum',            exchange:'CRYPTO', icon:'🔷', price:2081.40, vol:'HIGH',   sector:'Layer 1' },
+    { symbol:'SOL',  name:'Solana',              exchange:'CRYPTO', icon:'🌊', price:138.20,  vol:'HIGH',   sector:'Layer 1' },
+    { symbol:'BNB',  name:'BNB Chain',           exchange:'CRYPTO', icon:'🟡', price:612.80,  vol:'MED',    sector:'Exchange' },
+    { symbol:'XRP',  name:'Ripple',              exchange:'CRYPTO', icon:'💧', price:2.34,    vol:'HIGH',   sector:'Payments' },
+    { symbol:'DOGE', name:'Dogecoin',            exchange:'CRYPTO', icon:'🐕', price:0.1842,  vol:'HIGH',   sector:'Meme' },
+    { symbol:'AVAX', name:'Avalanche',           exchange:'CRYPTO', icon:'🔺', price:28.40,   vol:'MED',    sector:'Layer 1' },
+    { symbol:'LINK', name:'Chainlink',           exchange:'CRYPTO', icon:'⛓️', price:14.80,   vol:'MED',    sector:'Oracle' },
+  ],
+  FUTURES: [
+    { symbol:'ES',   name:'S&P 500 Futures',     exchange:'CME',    icon:'📊', price:5842.25, vol:'HIGH',   sector:'Equity' },
+    { symbol:'NQ',   name:'Nasdaq-100 Futures',  exchange:'CME',    icon:'💻', price:20411.50,vol:'HIGH',   sector:'Equity' },
+    { symbol:'CL',   name:'Crude Oil (WTI)',      exchange:'NYMEX',  icon:'🛢️', price:78.42,   vol:'HIGH',   sector:'Energy' },
+    { symbol:'GC',   name:'Gold Futures',         exchange:'COMEX',  icon:'🥇', price:3014.80, vol:'MED',    sector:'Metals' },
+    { symbol:'SI',   name:'Silver Futures',       exchange:'COMEX',  icon:'🥈', price:33.80,   vol:'MED',    sector:'Metals' },
+    { symbol:'NG',   name:'Natural Gas',          exchange:'NYMEX',  icon:'🔥', price:3.84,    vol:'HIGH',   sector:'Energy' },
+    { symbol:'ZB',   name:'30-Year T-Bond',       exchange:'CBOT',   icon:'🏛️', price:115.20,  vol:'MED',    sector:'Bonds' },
+    { symbol:'YM',   name:'Dow Jones Futures',    exchange:'CME',    icon:'🏛️', price:42840.00,vol:'MED',    sector:'Equity' },
+  ],
+  FOREX: [
+    { symbol:'EUR/USD', name:'Euro / US Dollar',     exchange:'FX', icon:'🇪🇺', price:1.0842, vol:'HIGH',  sector:'Major' },
+    { symbol:'GBP/USD', name:'British Pound / USD',  exchange:'FX', icon:'🇬🇧', price:1.2618, vol:'HIGH',  sector:'Major' },
+    { symbol:'USD/JPY', name:'US Dollar / Yen',      exchange:'FX', icon:'🇯🇵', price:149.82, vol:'HIGH',  sector:'Major' },
+    { symbol:'GBP/JPY', name:'Pound / Japanese Yen', exchange:'FX', icon:'🔀', price:190.42, vol:'MED',   sector:'Cross' },
+    { symbol:'AUD/USD', name:'Australian / USD',     exchange:'FX', icon:'🇦🇺', price:0.6482, vol:'MED',   sector:'Major' },
+    { symbol:'USD/CAD', name:'USD / Canadian Dollar',exchange:'FX', icon:'🇨🇦', price:1.3614, vol:'MED',   sector:'Major' },
+    { symbol:'USD/CHF', name:'USD / Swiss Franc',    exchange:'FX', icon:'🇨🇭', price:0.8962, vol:'LOW',   sector:'Major' },
+    { symbol:'NZD/USD', name:'New Zealand / USD',    exchange:'FX', icon:'🇳🇿', price:0.5940, vol:'LOW',   sector:'Major' },
+  ]
+};
+
+// Pro AI analysis templates (blurred for free users)
+const PRO_TEMPLATES = [
+  { outlook:'Bullish continuation above 50-EMA. Target: +4.2%. Stop: -1.8%', sentiment:'78% Bull', support:'key support holding', resist:'resistance at ATH' },
+  { outlook:'Bearish reversal pattern forming. RSI overbought at 74. Watch $XXX', sentiment:'42% Bull', support:'support broken', resist:'resistance strong' },
+  { outlook:'Consolidating. Breakout expected within 2–3 sessions. Volume rising', sentiment:'61% Bull', support:'support strong', resist:'resistance at range high' },
+  { outlook:'Strong momentum. MACD crossover bullish. Institutional buying detected', sentiment:'85% Bull', support:'support at 20-EMA', resist:'clear above $XXX' },
+  { outlook:'Distribution phase. Smart money exiting. Caution advised below MA200', sentiment:'33% Bull', support:'support weak', resist:'strong overhead supply' },
+  { outlook:'Neutral range. Wait for confirmation before entry. Key level: $XXX', sentiment:'52% Bull', support:'ranging', resist:'ranging' },
+];
+
+// State
+let liveData = {};
+let activeTab = 'STOCKS';
+
+function initData() {
+  for (const [cat, items] of Object.entries(ALL_MARKETS)) {
+    liveData[cat] = items.map(m => {
+      const trend = Math.random() > 0.5 ? 1 : -1;
+      const strength = Math.random();
+      return {
+        ...m,
+        price: m.price,
+        basePrice: m.price,
+        pct: (trend * strength * 2.4).toFixed(2),
+        change: (trend * strength * m.price * 0.024).toFixed(2),
+        history: Array.from({length: 30}, (_, i) => {
+          const drift = trend * i * 0.03;
+          return 0.4 + drift / 30 + (Math.random() - 0.5) * 0.2;
+        }),
+        proIdx: Math.floor(Math.random() * PRO_TEMPLATES.length),
+        trendStrength: strength,
+        trendDir: trend
+      };
+    });
+  }
+}
+
+function getSignal(pct, strength) {
+  const p = parseFloat(pct);
+  if (p > 1.5) return { label: '▲ Strong Buy', cls: 'signal-strong-buy' };
+  if (p > 0.4) return { label: '▲ Buy', cls: 'signal-buy' };
+  if (p > -0.4) return { label: '— Neutral', cls: 'signal-neutral' };
+  if (p > -1.5) return { label: '▼ Sell', cls: 'signal-sell' };
+  return { label: '▼ Strong Sell', cls: 'signal-strong-sell' };
+}
+
+function sparkSVG(history, pct) {
+  const up = parseFloat(pct) >= 0;
+  const color = up ? '#22c55e' : '#ef4444';
+  const w = 90, h = 36;
+  const min = Math.min(...history), max = Math.max(...history);
+  const range = max - min || 0.01;
+  const pts = history.map((v, i) => {
+    const x = (i / (history.length - 1)) * w;
+    const y = h - ((v - min) / range) * (h - 4) - 2;
+    return `${x.toFixed(1)},${y.toFixed(1)}`;
+  }).join(' ');
+  const lastPt = history[history.length - 1];
+  const lx = w;
+  const ly = (h - ((lastPt - min) / range) * (h - 4) - 2).toFixed(1);
+  return `<svg viewBox="0 0 ${w} ${h}" preserveAspectRatio="none">
+    <defs>
+      <linearGradient id="g${up?'u':'d'}" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="${color}" stop-opacity=".25"/>
+        <stop offset="100%" stop-color="${color}" stop-opacity="0"/>
+      </linearGradient>
+    </defs>
+    <polygon points="${pts} ${w},${h} 0,${h}" fill="url(#g${up?'u':'d'})"/>
+    <polyline points="${pts}" fill="none" stroke="${color}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="${lx}" cy="${ly}" r="2.5" fill="${color}"/>
+  </svg>`;
+}
+
+function trendBar(pct, dir) {
+  const p = Math.abs(parseFloat(pct));
+  const fill = p > 1.5 ? 100 : p > 0.5 ? 65 : 35;
+  const color = dir > 0 ? '#22c55e' : '#ef4444';
+  const label = p > 1.5 ? (dir > 0 ? 'Strong ↑' : 'Strong ↓') : p > 0.5 ? (dir > 0 ? 'Rising' : 'Falling') : 'Flat';
+  return `<div class="trend-bar-wrap">
+    <div class="trend-bar"><div class="trend-bar-fill" style="width:${fill}%;background:${color}"></div></div>
+    <span class="trend-label">${label}</span>
+  </div>`;
+}
+
+function formatPrice(p, sym) {
+  if (sym.includes('/') && p < 10) return p.toFixed(4);
+  if (p < 1) return p.toFixed(4);
+  if (p < 100) return p.toFixed(2);
+  if (p < 10000) return p.toFixed(2);
+  return p.toLocaleString('en-US', {minimumFractionDigits: 2, maximumFractionDigits: 2});
+}
+
+function renderTable() {
+  const data = liveData[activeTab];
+  const tbody = document.getElementById('marketTableBody');
+  tbody.innerHTML = data.map((m, i) => {
+    const up = parseFloat(m.pct) >= 0;
+    const sig = getSignal(m.pct, m.trendStrength);
+    const pro = PRO_TEMPLATES[m.proIdx];
+    const fakeOutlook = pro.outlook.replace('$XXX', '$' + (parseFloat(m.price) * (1 + 0.04 * m.trendDir)).toFixed(2));
+    return `<tr>
+      <td>
+        <div class="sym-cell">
+          <div class="sym-icon" style="background:rgba(0,212,170,.08)">${m.icon}</div>
+          <div>
+            <div class="sym-ticker">${m.symbol}</div>
+            <div class="sym-exchange">${m.exchange}</div>
+          </div>
+        </div>
+      </td>
+      <td><span class="sym-name">${m.name}</span></td>
+      <td><div class="price-cell" id="price-${m.symbol.replace('/','_')}">$${formatPrice(m.price, m.symbol)}</div></td>
+      <td><div class="change-cell ${up ? 'up' : 'down'}" id="chg-${m.symbol.replace('/','_')}">${up?'▲':'▼'} ${Math.abs(m.change)} (${up?'+':''}${m.pct}%)</div></td>
+      <td>${trendBar(m.pct, m.trendDir)}</td>
+      <td><span class="signal-badge ${sig.cls}">${sig.label}</span></td>
+      <td class="pro-cell">
+        <div class="pro-blur-content">${fakeOutlook} · ${pro.sentiment} · Support ${pro.support}</div>
+        <div class="pro-cell-overlay"><span>🔒</span><a href="#pricing">Unlock Pro →</a></div>
+      </td>
+    </tr>`;
+  }).join('');
+}
+
+function switchTab(tab) {
+  activeTab = tab;
+  document.querySelectorAll('.market-tab').forEach((btn, i) => {
+    const tabs = ['STOCKS','ETF','CRYPTO','FUTURES','FOREX'];
+    btn.classList.toggle('active', tabs[i] === tab);
+  });
+  renderTable();
+}
+
+function updateLive() {
+  for (const [cat, items] of Object.entries(liveData)) {
+    liveData[cat] = items.map(m => {
+      const volatility = m.vol === 'HIGH' ? 0.0025 : m.vol === 'MED' ? 0.0012 : 0.0006;
+      const drift = (Math.random() - 0.488) * m.price * volatility;
+      const newPrice = Math.max(0.0001, m.price + drift);
+      const chg = newPrice - m.basePrice;
+      const pct = (chg / m.basePrice * 100);
+      const history = [...m.history.slice(1), 0.4 + pct / 20 + (Math.random() - 0.5) * 0.08];
+      const dir = pct >= 0 ? 1 : -1;
+      return { ...m, price: newPrice, change: chg.toFixed(2), pct: pct.toFixed(2), history, trendDir: dir, trendStrength: Math.abs(pct) / 3 };
+    });
+  }
+  renderTable();
+  renderTicker();
+}
+
+// ─── TICKER ────────────────────────────────────────────────────────────────
+function renderTicker() {
+  const flat = Object.values(liveData).flat();
+  const items = [...flat, ...flat];
+  document.getElementById('ticker').innerHTML = items.map(m => {
+    const up = parseFloat(m.pct) >= 0;
+    return `<div class="ticker-item">
+      <span class="ticker-symbol">${m.symbol}</span>
+      <span class="ticker-price">$${formatPrice(m.price, m.symbol)}</span>
+      <span class="ticker-change ${up ? 'up' : 'down'}">${up ? '▲' : '▼'} ${Math.abs(m.pct)}%</span>
+    </div>`;
+  }).join('');
+}
+
+initData();
+renderTable();
+renderTicker();
+setInterval(updateLive, 4000);
+
+// ─── AI CHAT ───────────────────────────────────────────────────────────────
+const TRADING_RESPONSES = {
+  keywords: [
+    { k: ['futures','future','es','nq','contract'], r: "Futures are standardized contracts to buy or sell an asset at a set price on a future date. Popular ones are ES (S&P 500) and NQ (Nasdaq). You're trading with leverage, so risk management is critical — always know your margin requirements and use stop losses. 📊" },
+    { k: ['option','call','put','strike','expiry'], r: "Options give you the *right* (not obligation) to buy (call) or sell (put) an asset at a specific price before expiration. Key thing to understand: the Greeks — Delta, Theta (time decay), Vega (volatility). Start with buying single calls/puts before moving to spreads. ⚡" },
+    { k: ['stock','equit','share','long','short'], r: "Stock trading basics: go *long* when you expect price to rise, *short* when you expect it to fall. For swing trading, look for breakouts from consolidation zones with volume confirmation. Always use a stop loss — typically 1-2% of your account per trade. 📈" },
+    { k: ['crypto','bitcoin','btc','ethereum','eth','altcoin'], r: "Crypto markets trade 24/7 with high volatility. Key concepts: spot trading vs perpetual futures, funding rates, liquidation levels. BTC and ETH tend to lead the market — watch their trend before trading altcoins. Use smaller position sizes due to the higher volatility. ₿" },
+    { k: ['forex','currency','eur','gbp','pip','spread'], r: "Forex is the largest market in the world ($7T+ daily volume). You trade currency pairs — EUR/USD, GBP/JPY, etc. Key factors: central bank policy, economic data (NFP, CPI), and trading sessions (London & New York overlap = most volume). Learn pip value and leverage carefully. 💱" },
+    { k: ['risk','stop loss','position size','rr','reward'], r: "Risk management is the #1 skill of profitable traders. Rules: never risk more than 1-2% of your account per trade. Set your stop loss BEFORE entering. Aim for minimum 2:1 reward-to-risk ratio. If you lose 10 trades in a row, you're only down 10-20% — manageable. Without risk rules, one bad trade can end your account. 🛡️" },
+    { k: ['chart','technical','indicator','macd','rsi','support','resistance'], r: "Technical analysis is about reading price action and volume. Key tools: support/resistance levels (price zones that held before), trend lines, moving averages (20, 50, 200 EMA), and momentum indicators like RSI and MACD. Don't overcomplicate it — price action + volume is often enough. 📉" },
+    { k: ['beginner','start','new','learn','how to'], r: "Welcome! Here's the beginner roadmap: 1) Learn chart basics & candlesticks. 2) Understand order types (market, limit, stop). 3) Practice on a paper/demo account for 30 days. 4) Study one strategy deeply. 5) Start with tiny real positions. Don't rush — building skill takes time. Check out our Trading 101 course! 🎯" },
+  ],
+  default: "Great question! Trading success comes down to: a solid strategy, strict risk management, and emotional discipline. I'd recommend starting with our relevant course module, then practicing on a demo account before going live. What specific aspect would you like to dig into? 🚀"
+};
+
+async function sendChat() {
+  const input = document.getElementById('chatInput');
+  const msg = input.value.trim();
+  if (!msg) return;
+  input.value = '';
+
+  const msgs = document.getElementById('chatMessages');
+
+  // User message
+  msgs.innerHTML += `<div class="msg user"><div class="msg-avatar">👤</div><div class="msg-bubble">${msg}</div></div>`;
+
+  // Typing indicator
+  const typingId = 'typing_' + Date.now();
+  msgs.innerHTML += `<div class="msg bot" id="${typingId}"><div class="msg-avatar">🤖</div><div class="msg-bubble"><div class="typing"><span></span><span></span><span></span></div></div></div>`;
+  msgs.scrollTop = msgs.scrollHeight;
+
+  // AI response via Anthropic API
+  setTimeout(async () => {
+    let response = TRADING_RESPONSES.default;
+
+    try {
+      const apiResponse = await fetch("https://api.anthropic.com/v1/messages", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          model: "claude-sonnet-4-20250514",
+          max_tokens: 300,
+          system: "You are TradeMaster AI, an expert trading assistant on a professional trading education platform. You help users understand trading concepts including futures, options, stocks, crypto, and forex. Be concise, practical, and encouraging. Use relevant emojis sparingly. Never give specific financial advice or tell users to make specific trades. Max 3-4 sentences per response.",
+          messages: [{ role: "user", content: msg }]
+        })
+      });
+      const data = await apiResponse.json();
+      if (data.content && data.content[0]) {
+        response = data.content[0].text;
+      }
+    } catch(e) {
+      // Fallback to local responses
+      const lower = msg.toLowerCase();
+      for (const {k, r} of TRADING_RESPONSES.keywords) {
+        if (k.some(kw => lower.includes(kw))) { response = r; break; }
+      }
+    }
+
+    document.getElementById(typingId).innerHTML = `<div class="msg-avatar">🤖</div><div class="msg-bubble">${response}</div>`;
+    msgs.scrollTop = msgs.scrollHeight;
+  }, 1200);
+}
+</script>
+</body>
+</html>
