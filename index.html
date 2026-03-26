@@ -509,9 +509,121 @@
   .footer-links a:hover { color: var(--accent); }
 
   /* RESPONSIVE */
-  @media(max-width: 768px) {
-    nav { padding: 14px 20px; }
-    .nav-links { display: none; }
+  /* SEARCH */
+  .search-wrap { position: relative; margin-bottom: 24px; }
+  .search-box {
+    display: flex; align-items: center; gap: 12px;
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 12px; padding: 14px 18px;
+    transition: border-color .2s;
+  }
+  .search-box:focus-within { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(0,212,170,.08); }
+  .search-icon { font-size: 16px; flex-shrink: 0; }
+  .search-input {
+    flex: 1; background: none; border: none; outline: none;
+    color: var(--text); font-family: var(--body); font-size: 15px;
+  }
+  .search-input::placeholder { color: var(--muted); }
+  .search-clear { color: var(--muted); cursor: pointer; font-size: 14px; padding: 2px 6px; border-radius: 4px; transition: color .2s; }
+  .search-clear:hover { color: var(--text); }
+  .search-results {
+    position: absolute; top: calc(100% + 8px); left: 0; right: 0;
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 12px; overflow: hidden; z-index: 50;
+    box-shadow: 0 20px 60px rgba(0,0,0,.6);
+    display: none;
+  }
+  .search-results.open { display: block; }
+  .search-result-item {
+    display: flex; align-items: center; gap: 14px;
+    padding: 14px 18px; cursor: pointer; transition: background .15s;
+    border-bottom: 1px solid rgba(30,45,61,.5);
+  }
+  .search-result-item:last-child { border-bottom: none; }
+  .search-result-item:hover { background: rgba(0,212,170,.05); }
+  .sr-icon { font-size: 20px; width: 36px; height: 36px; background: rgba(0,212,170,.08); border-radius: 8px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+  .sr-sym { font-family: var(--mono); font-weight: 600; font-size: 14px; color: #fff; }
+  .sr-name { font-size: 12px; color: var(--muted); margin-top: 1px; }
+  .sr-price { margin-left: auto; font-family: var(--mono); font-size: 14px; color: #fff; text-align: right; }
+  .sr-chg { font-size: 12px; text-align: right; margin-top: 1px; }
+  .sr-chg.up { color: var(--green); } .sr-chg.down { color: var(--red); }
+  .search-no-results { padding: 20px; text-align: center; color: var(--muted); font-size: 14px; }
+
+  /* MODAL */
+  .modal-backdrop {
+    position: fixed; inset: 0; background: rgba(0,0,0,.7);
+    backdrop-filter: blur(6px); z-index: 200;
+    opacity: 0; pointer-events: none; transition: opacity .2s;
+  }
+  .modal-backdrop.open { opacity: 1; pointer-events: all; }
+  .stock-modal {
+    position: fixed; top: 50%; left: 50%; transform: translate(-50%, -48%) scale(.97);
+    width: min(680px, 95vw); max-height: 90vh; overflow-y: auto;
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 20px; z-index: 201; padding: 0;
+    opacity: 0; pointer-events: none;
+    transition: all .25s cubic-bezier(.34,1.56,.64,1);
+    box-shadow: 0 40px 120px rgba(0,0,0,.8);
+  }
+  .stock-modal.open { opacity: 1; pointer-events: all; transform: translate(-50%,-50%) scale(1); }
+  .modal-header {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 24px 28px 0;
+  }
+  .modal-title-wrap { display: flex; align-items: center; gap: 14px; }
+  .modal-icon { width: 48px; height: 48px; border-radius: 14px; background: rgba(0,212,170,.1); display: flex; align-items: center; justify-content: center; font-size: 24px; }
+  .modal-symbol { font-family: var(--mono); font-size: 22px; font-weight: 700; color: #fff; }
+  .modal-name { font-size: 13px; color: var(--muted); margin-top: 2px; }
+  .modal-close { background: rgba(255,255,255,.06); border: none; color: var(--muted); width: 32px; height: 32px; border-radius: 8px; cursor: pointer; font-size: 16px; transition: all .2s; }
+  .modal-close:hover { background: rgba(255,255,255,.12); color: #fff; }
+  .modal-price-row { display: flex; align-items: center; gap: 16px; padding: 16px 28px; flex-wrap: wrap; }
+  .modal-price { font-family: var(--mono); font-size: 32px; font-weight: 700; color: #fff; }
+  .modal-change { font-family: var(--mono); font-size: 15px; }
+  .modal-change.up { color: var(--green); } .modal-change.down { color: var(--red); }
+
+  /* FREE CHART */
+  .modal-chart-wrap { margin: 0 28px 20px; }
+  .chart-label { font-size: 11px; color: var(--muted); letter-spacing: 1px; text-transform: uppercase; margin-bottom: 10px; font-family: var(--mono); }
+  #freeChartCanvas { width: 100%; border-radius: 10px; background: rgba(255,255,255,.02); }
+  .free-chart-footer { font-size: 12px; color: var(--muted); margin-top: 10px; padding: 10px 14px; background: rgba(0,212,170,.04); border-radius: 8px; border: 1px solid rgba(0,212,170,.1); }
+  .free-chart-footer a { color: var(--accent); text-decoration: none; }
+  .free-tag { background: rgba(100,116,139,.2); color: var(--muted); padding: 2px 7px; border-radius: 4px; font-size: 10px; font-weight: 700; letter-spacing: 1px; margin-right: 4px; }
+
+  /* PRO SECTION */
+  .modal-pro-section { margin: 0 28px 28px; position: relative; border-radius: 14px; overflow: hidden; }
+  .pro-section-blur { filter: blur(6px); pointer-events: none; user-select: none; background: rgba(255,255,255,.02); border-radius: 14px; padding: 16px; }
+  .pro-chart-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; font-size: 13px; font-weight: 600; color: var(--muted); }
+  .chart-tab-btn { padding: 4px 10px; border-radius: 6px; font-size: 11px; font-weight: 600; color: var(--muted); background: rgba(255,255,255,.04); cursor: pointer; }
+  .active-ct { background: var(--accent); color: var(--bg); }
+  #proChartCanvas { width: 100%; border-radius: 8px; }
+  .pro-indicators-row { display: flex; gap: 8px; flex-wrap: wrap; margin: 12px 0; }
+  .indicator-chip { background: rgba(255,255,255,.04); border: 1px solid var(--border); border-radius: 8px; padding: 6px 12px; font-size: 12px; color: var(--muted); }
+  .indicator-chip strong { color: #fff; }
+  .ai-analysis-box { background: rgba(0,212,170,.05); border: 1px solid rgba(0,212,170,.15); border-radius: 12px; padding: 16px; margin-top: 12px; }
+  .ai-analysis-header { font-size: 13px; font-weight: 700; color: var(--accent); margin-bottom: 8px; }
+  .ai-analysis-text { font-size: 13px; color: var(--muted); line-height: 1.6; margin-bottom: 12px; }
+  .ai-levels { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
+  .level-chip { padding: 5px 12px; border-radius: 8px; font-size: 12px; }
+  .level-chip.green { background: rgba(34,197,94,.1); color: #4ade80; }
+  .level-chip.red { background: rgba(239,68,68,.1); color: #f87171; }
+  .level-chip.blue { background: rgba(59,130,246,.1); color: #93c5fd; }
+  .level-chip.yellow { background: rgba(245,158,11,.1); color: #fcd34d; }
+  .sentiment-bar-wrap { display: flex; align-items: center; gap: 10px; }
+  .sentiment-bar { flex: 1; height: 6px; background: rgba(239,68,68,.3); border-radius: 3px; overflow: hidden; }
+  .sentiment-fill { height: 100%; background: var(--green); border-radius: 3px; transition: width .5s; }
+  .sentiment-pct { font-family: var(--mono); font-size: 12px; color: var(--green); font-weight: 600; }
+  .pro-modal-overlay {
+    position: absolute; inset: 0; background: rgba(8,12,16,.75);
+    display: flex; align-items: center; justify-content: center;
+    border-radius: 14px; backdrop-filter: blur(2px);
+  }
+  .pro-gate { display: flex; flex-direction: column; align-items: center; gap: 12px; text-align: center; padding: 20px; }
+
+  @media(max-width:600px) {
+    .stock-modal { width: 96vw; }
+    .modal-price-row { gap: 10px; }
+    .modal-price { font-size: 24px; }
+  }
     section { padding: 60px 20px; }
     .hero { padding: 100px 20px 60px; }
     .stats-bar { grid-template-columns: repeat(2, 1fr); }
@@ -569,6 +681,16 @@
     <div class="section-label">// Live Market Data</div>
     <div class="section-title">LIVE MARKET<br>DASHBOARD</div>
     <p class="section-sub">Real-time prices, trend signals, and momentum indicators across every asset class. Updates every 5 seconds.</p>
+
+    <!-- SEARCH -->
+    <div class="search-wrap">
+      <div class="search-box">
+        <span class="search-icon">🔍</span>
+        <input id="stockSearch" class="search-input" placeholder="Search any symbol or name... e.g. AAPL, Bitcoin, SPY" oninput="handleSearch(this.value)" onkeydown="if(event.key==='Escape')closeSearch()">
+        <span class="search-clear" id="searchClear" onclick="clearSearch()" style="display:none">✕</span>
+      </div>
+      <div class="search-results" id="searchResults"></div>
+    </div>
 
     <!-- TABS -->
     <div class="market-tabs">
@@ -827,6 +949,82 @@
     </div>
   </div>
 </section>
+
+<!-- STOCK DETAIL MODAL -->
+<div class="modal-backdrop" id="modalBackdrop" onclick="closeModal()"></div>
+<div class="stock-modal" id="stockModal">
+  <div class="modal-header">
+    <div class="modal-title-wrap">
+      <div class="modal-icon" id="modalIcon"></div>
+      <div>
+        <div class="modal-symbol" id="modalSymbol"></div>
+        <div class="modal-name" id="modalName"></div>
+      </div>
+    </div>
+    <button class="modal-close" onclick="closeModal()">✕</button>
+  </div>
+
+  <div class="modal-price-row">
+    <div class="modal-price" id="modalPrice"></div>
+    <div class="modal-change" id="modalChange"></div>
+    <div class="modal-signal" id="modalSignal"></div>
+  </div>
+
+  <!-- FREE: Simple chart -->
+  <div class="modal-chart-wrap" id="freeChart">
+    <div class="chart-label">Price Trend (Live)</div>
+    <canvas id="freeChartCanvas" height="120"></canvas>
+    <div class="free-chart-footer">
+      <span class="free-tag">FREE</span> Simple trend view — <a href="#pricing" onclick="closeModal()">upgrade for full charts, indicators & AI analysis</a>
+    </div>
+  </div>
+
+  <!-- PRO: Full chart + analysis (blurred) -->
+  <div class="modal-pro-section" id="proSection">
+    <div class="pro-section-blur">
+      <div class="pro-chart-header">
+        <span>Advanced Chart</span>
+        <div style="display:flex;gap:8px;">
+          <span class="chart-tab-btn active-ct">1D</span>
+          <span class="chart-tab-btn">1W</span>
+          <span class="chart-tab-btn">1M</span>
+          <span class="chart-tab-btn">3M</span>
+        </div>
+      </div>
+      <canvas id="proChartCanvas" height="140"></canvas>
+      <div class="pro-indicators-row">
+        <div class="indicator-chip">RSI: <strong id="modalRsi">--</strong></div>
+        <div class="indicator-chip">MACD: <strong id="modalMacd">--</strong></div>
+        <div class="indicator-chip">Vol: <strong id="modalVol">--</strong></div>
+        <div class="indicator-chip">ATR: <strong id="modalAtr">--</strong></div>
+        <div class="indicator-chip">50 EMA: <strong id="modalEma">--</strong></div>
+      </div>
+      <div class="ai-analysis-box">
+        <div class="ai-analysis-header">🤖 AI Market Analysis</div>
+        <div class="ai-analysis-text" id="modalAiText"></div>
+        <div class="ai-levels">
+          <div class="level-chip green">🎯 Target: <strong id="modalTarget">--</strong></div>
+          <div class="level-chip red">🛑 Stop: <strong id="modalStop">--</strong></div>
+          <div class="level-chip blue">📊 Support: <strong id="modalSupport">--</strong></div>
+          <div class="level-chip yellow">⚡ Resist: <strong id="modalResist">--</strong></div>
+        </div>
+        <div class="sentiment-bar-wrap">
+          <span style="font-size:12px;color:var(--muted)">Market Sentiment</span>
+          <div class="sentiment-bar"><div class="sentiment-fill" id="modalSentFill"></div></div>
+          <span class="sentiment-pct" id="modalSentPct"></span>
+        </div>
+      </div>
+    </div>
+    <div class="pro-modal-overlay">
+      <div class="pro-gate">
+        <div style="font-size:32px;">🔒</div>
+        <div style="font-size:18px;font-weight:700;color:#fff;">Pro Analysis Locked</div>
+        <div style="font-size:14px;color:var(--muted);max-width:260px;text-align:center;line-height:1.6">Full charts, RSI/MACD, AI predictions, support & resistance — all in real time</div>
+        <a href="#pricing" class="lock-btn" onclick="closeModal()" style="font-size:15px;padding:14px 32px;">Upgrade to Pro →</a>
+      </div>
+    </div>
+  </div>
+</div>
 
 <!-- FOOTER -->
 <footer>
@@ -1130,6 +1328,237 @@ async function sendChat() {
     msgs.scrollTop = msgs.scrollHeight;
   }, 1200);
 }
+
+// ─── SEARCH ─────────────────────────────────────────────────────────────────
+function getAllAssets() {
+  return Object.values(liveData).flat();
+}
+
+function handleSearch(q) {
+  const clear = document.getElementById('searchClear');
+  const results = document.getElementById('searchResults');
+  q = q.trim();
+  clear.style.display = q ? 'block' : 'none';
+  if (!q) { results.classList.remove('open'); return; }
+
+  const lower = q.toLowerCase();
+  const matches = getAllAssets().filter(m =>
+    m.symbol.toLowerCase().includes(lower) ||
+    m.name.toLowerCase().includes(lower) ||
+    (m.sector && m.sector.toLowerCase().includes(lower))
+  ).slice(0, 8);
+
+  if (!matches.length) {
+    results.innerHTML = `<div class="search-no-results">No results for "${q}" — try AAPL, Bitcoin, SPY...</div>`;
+  } else {
+    results.innerHTML = matches.map(m => {
+      const up = parseFloat(m.pct) >= 0;
+      return `<div class="search-result-item" onclick="openModal('${m.symbol.replace('/','_')}')">
+        <div class="sr-icon">${m.icon}</div>
+        <div>
+          <div class="sr-sym">${m.symbol}</div>
+          <div class="sr-name">${m.name}</div>
+        </div>
+        <div>
+          <div class="sr-price">$${formatPrice(m.price, m.symbol)}</div>
+          <div class="sr-chg ${up?'up':'down'}">${up?'▲':'▼'} ${Math.abs(m.pct)}%</div>
+        </div>
+      </div>`;
+    }).join('');
+  }
+  results.classList.add('open');
+}
+
+function clearSearch() {
+  document.getElementById('stockSearch').value = '';
+  document.getElementById('searchClear').style.display = 'none';
+  document.getElementById('searchResults').classList.remove('open');
+}
+
+function closeSearch() {
+  document.getElementById('searchResults').classList.remove('open');
+}
+
+document.addEventListener('click', e => {
+  if (!e.target.closest('.search-wrap')) closeSearch();
+});
+
+// ─── STOCK MODAL ─────────────────────────────────────────────────────────────
+let activeModalSym = null;
+let freeChartPoints = [];
+let freeCtx = null;
+let proCtx = null;
+
+function openModal(symKey) {
+  closeSearch();
+  const sym = symKey.replace('_', '/');
+  const asset = getAllAssets().find(m => m.symbol === sym);
+  if (!asset) return;
+
+  activeModalSym = sym;
+  freeChartPoints = [...asset.history];
+
+  // Header
+  document.getElementById('modalIcon').textContent = asset.icon;
+  document.getElementById('modalSymbol').textContent = asset.symbol;
+  document.getElementById('modalName').textContent = `${asset.name} · ${asset.exchange}`;
+
+  updateModalPrices(asset);
+
+  // Free chart
+  drawFreeChart(asset);
+
+  // Pro section fake data
+  const pro = PRO_TEMPLATES[asset.proIdx];
+  const p = asset.price;
+  const dir = asset.trendDir;
+  document.getElementById('modalRsi').textContent = (45 + Math.random() * 40).toFixed(1);
+  document.getElementById('modalMacd').textContent = (dir * (Math.random() * 2)).toFixed(3);
+  document.getElementById('modalVol').textContent = asset.vol;
+  document.getElementById('modalAtr').textContent = (p * 0.015).toFixed(2);
+  document.getElementById('modalEma').textContent = '$' + (p * 0.98).toFixed(2);
+  document.getElementById('modalAiText').textContent = pro.outlook.replace('$XXX', '$' + (p * (1 + 0.04 * dir)).toFixed(2));
+  document.getElementById('modalTarget').textContent = '$' + (p * (1 + 0.042 * dir)).toFixed(2);
+  document.getElementById('modalStop').textContent = '$' + (p * (1 - 0.018)).toFixed(2);
+  document.getElementById('modalSupport').textContent = '$' + (p * 0.975).toFixed(2);
+  document.getElementById('modalResist').textContent = '$' + (p * 1.028).toFixed(2);
+  const sentPct = parseInt(pro.sentiment);
+  document.getElementById('modalSentFill').style.width = sentPct + '%';
+  document.getElementById('modalSentPct').textContent = pro.sentiment;
+  drawProChart(asset);
+
+  document.getElementById('modalBackdrop').classList.add('open');
+  document.getElementById('stockModal').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeModal() {
+  activeModalSym = null;
+  document.getElementById('modalBackdrop').classList.remove('open');
+  document.getElementById('stockModal').classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+function updateModalPrices(asset) {
+  const up = parseFloat(asset.pct) >= 0;
+  document.getElementById('modalPrice').textContent = '$' + formatPrice(asset.price, asset.symbol);
+  const chgEl = document.getElementById('modalChange');
+  chgEl.textContent = `${up?'▲':'▼'} ${Math.abs(asset.change)} (${up?'+':''}${asset.pct}%)`;
+  chgEl.className = 'modal-change ' + (up ? 'up' : 'down');
+  const sig = getSignal(asset.pct, asset.trendStrength);
+  document.getElementById('modalSignal').innerHTML = `<span class="signal-badge ${sig.cls}">${sig.label}</span>`;
+}
+
+function drawFreeChart(asset) {
+  const canvas = document.getElementById('freeChartCanvas');
+  canvas.width = canvas.offsetWidth || 600;
+  canvas.height = 120;
+  const ctx = canvas.getContext('2d');
+  freeCtx = ctx;
+  drawLineChart(ctx, freeChartPoints, canvas.width, canvas.height, parseFloat(asset.pct) >= 0);
+}
+
+function drawProChart(asset) {
+  const canvas = document.getElementById('proChartCanvas');
+  canvas.width = canvas.offsetWidth || 600;
+  canvas.height = 140;
+  const ctx = canvas.getContext('2d');
+  // Fake candlestick-style bars for pro
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  const bars = 30;
+  const bw = canvas.width / bars;
+  let base = 0.5;
+  for (let i = 0; i < bars; i++) {
+    const open = base;
+    const close = base + (Math.random() - 0.48) * 0.08;
+    const high = Math.max(open, close) + Math.random() * 0.03;
+    const low = Math.min(open, close) - Math.random() * 0.03;
+    base = close;
+    const up = close >= open;
+    const color = up ? '#22c55e' : '#ef4444';
+    const x = i * bw + bw * 0.2;
+    const barW = bw * 0.6;
+    const scaleY = v => canvas.height - (v / 1) * canvas.height * 0.7 - canvas.height * 0.15;
+    ctx.fillStyle = color;
+    ctx.fillRect(x, scaleY(Math.max(open,close)), barW, Math.max(2, Math.abs(scaleY(open)-scaleY(close))));
+    ctx.strokeStyle = color; ctx.lineWidth = 1;
+    ctx.beginPath();
+    ctx.moveTo(x + barW/2, scaleY(high));
+    ctx.lineTo(x + barW/2, scaleY(low));
+    ctx.stroke();
+  }
+}
+
+function drawLineChart(ctx, data, w, h, up) {
+  ctx.clearRect(0, 0, w, h);
+  const color = up ? '#22c55e' : '#ef4444';
+  const min = Math.min(...data), max = Math.max(...data);
+  const range = max - min || 0.01;
+  const pad = 10;
+  const pts = data.map((v, i) => ({
+    x: pad + (i / (data.length - 1)) * (w - pad * 2),
+    y: h - pad - ((v - min) / range) * (h - pad * 2)
+  }));
+
+  // Gradient fill
+  const grad = ctx.createLinearGradient(0, 0, 0, h);
+  grad.addColorStop(0, up ? 'rgba(34,197,94,.2)' : 'rgba(239,68,68,.2)');
+  grad.addColorStop(1, 'rgba(0,0,0,0)');
+  ctx.beginPath();
+  ctx.moveTo(pts[0].x, pts[0].y);
+  pts.slice(1).forEach(p => ctx.lineTo(p.x, p.y));
+  ctx.lineTo(pts[pts.length-1].x, h);
+  ctx.lineTo(pts[0].x, h);
+  ctx.closePath();
+  ctx.fillStyle = grad;
+  ctx.fill();
+
+  // Line
+  ctx.beginPath();
+  ctx.moveTo(pts[0].x, pts[0].y);
+  pts.slice(1).forEach(p => ctx.lineTo(p.x, p.y));
+  ctx.strokeStyle = color;
+  ctx.lineWidth = 2.5;
+  ctx.lineJoin = 'round';
+  ctx.stroke();
+
+  // Dot at end
+  const last = pts[pts.length - 1];
+  ctx.beginPath();
+  ctx.arc(last.x, last.y, 4, 0, Math.PI * 2);
+  ctx.fillStyle = color;
+  ctx.fill();
+
+  // Grid lines
+  ctx.strokeStyle = 'rgba(255,255,255,.04)';
+  ctx.lineWidth = 1;
+  [0.25, 0.5, 0.75].forEach(f => {
+    const y = pad + f * (h - pad * 2);
+    ctx.beginPath(); ctx.moveTo(pad, y); ctx.lineTo(w - pad, y); ctx.stroke();
+  });
+}
+
+// Keep modal chart updated live
+setInterval(() => {
+  if (!activeModalSym) return;
+  const asset = getAllAssets().find(m => m.symbol === activeModalSym);
+  if (!asset) return;
+  freeChartPoints = [...asset.history];
+  updateModalPrices(asset);
+  const canvas = document.getElementById('freeChartCanvas');
+  if (canvas && freeCtx) {
+    canvas.width = canvas.offsetWidth || 600;
+    drawLineChart(freeCtx, freeChartPoints, canvas.width, 120, parseFloat(asset.pct) >= 0);
+  }
+}, 4000);
+
+// Allow clicking rows in table to open modal
+document.getElementById('marketTableBody').addEventListener('click', e => {
+  const row = e.target.closest('tr');
+  if (!row) return;
+  const symEl = row.querySelector('.sym-ticker');
+  if (symEl) openModal(symEl.textContent.replace('/','_'));
+});
 </script>
 </body>
 </html>
